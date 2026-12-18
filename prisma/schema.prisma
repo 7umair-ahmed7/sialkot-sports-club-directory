@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ClubStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AdminRole {
+  ADMIN
+  EDITOR
+}
+
+model SportCategory {
+  id           String      @id @default(cuid())
+  name         String      @unique
+  slug         String      @unique
+  description  String?
+  icon         String      @default("Trophy")
+  imageUrl     String?
+  displayOrder Int         @default(0)
+  isActive     Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  clubs        ClubSport[]
+
+  @@index([isActive, displayOrder])
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  city      String   @default("Sialkot")
+  createdAt DateTime @default(now())
+
+  clubs     Club[]
+}
+
+model Facility {
+  id    String         @id @default(cuid())
+  name  String         @unique
+  slug  String         @unique
+  icon  String         @default("CheckCircle2")
+
+  clubs ClubFacility[]
+}
+
+model AdminUser {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String
+  role      AdminRole @default(ADMIN)
+  createdAt DateTime  @default(now())
+
+  reviewedClubs Club[]
+}
+
+model Club {
+  id               String         @id @default(cuid())
+  name             String
+  slug             String         @unique
+  shortDescription String
+  description      String         @db.Text
+  address          String
+  locationId       String
+  location         Location       @relation(fields: [locationId], references: [id])
+  latitude         Float?
+  longitude        Float?
+  mapUrl           String?
+  phone            String
+  whatsapp         String?
+  email            String?
+  website          String?
+  socialLinks      Json?
+  openingHours     Json?
+  isFeatured       Boolean        @default(false)
+  isDemo           Boolean        @default(false)
+  status           ClubStatus     @default(PENDING)
+  rejectionReason  String?
+  submittedByName  String?
+  submittedByEmail String?
+  submittedByPhone String?
+  reviewedAt       DateTime?
+  reviewedById     String?
+  reviewedBy       AdminUser?     @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  sports           ClubSport[]
+  facilities       ClubFacility[]
+  images           ClubImage[]
+
+  @@index([status, isFeatured, createdAt])
+  @@index([locationId, status])
+  @@index([name])
+}
+
+model ClubSport {
+  clubId          String
+  sportCategoryId String
+
+  club            Club          @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  sportCategory   SportCategory @relation(fields: [sportCategoryId], references: [id], onDelete: Cascade)
+
+  @@id([clubId, sportCategoryId])
+  @@index([sportCategoryId, clubId])
+}
+
+model ClubFacility {
+  clubId     String
+  facilityId String
+
+  club       Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+
+  @@id([clubId, facilityId])
+  @@index([facilityId, clubId])
+}
+
+model ClubImage {
+  id        String   @id @default(cuid())
+  clubId    String
+  url       String
+  altText   String?
+  isCover   Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  club      Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@index([clubId, sortOrder])
+}
