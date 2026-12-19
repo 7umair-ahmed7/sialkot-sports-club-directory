@@ -333,6 +333,16 @@ async function main() {
     facilityMap[fac.slug] = record.id;
   }
 
+  const referenceOnly =
+    process.argv.includes("--reference-only") ||
+    process.env.SEED_DEMO_CLUBS === "false";
+
+  if (referenceOnly) {
+    console.log("Reference-only mode enabled: skipping demo clubs.");
+    console.log("Seed completed successfully.");
+    return;
+  }
+
   for (const clubData of DEMO_CLUBS) {
     const locationId = locationMap[clubData.locationSlug];
     if (!locationId) continue;
