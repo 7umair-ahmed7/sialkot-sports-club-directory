@@ -9,8 +9,18 @@ import { ClubGrid } from "@/components/clubs/club-grid";
 import { getApprovedClubs, getDirectoryStats } from "@/lib/queries/clubs";
 import { getLocations, getSportsCategories } from "@/lib/queries/reference";
 import { cn, isDatabaseConfigured } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${SITE_CONFIG.fullTitle} — Discover Clubs & Academies`,
+    description: SITE_CONFIG.description,
+    url: "/",
+  },
+};
 
 export default async function HomePage() {
   const dbReady = isDatabaseConfigured();
