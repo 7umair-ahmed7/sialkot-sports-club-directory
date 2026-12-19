@@ -26,7 +26,11 @@ import { cn } from "@/lib/utils";
 
 function FieldError({ message }) {
   if (!message) return null;
-  return <p className="mt-1.5 text-xs font-medium text-destructive">{message}</p>;
+  return (
+    <p role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+      {message}
+    </p>
+  );
 }
 
 export function ClubRegistrationForm({

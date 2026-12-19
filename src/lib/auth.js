@@ -3,12 +3,12 @@ import prisma from "@/lib/db";
 import { isDatabaseConfigured, isSupabaseConfigured } from "@/lib/utils";
 
 /**
- * Verify the currently authenticated Supabase user and ensure they exist
- * in the AdminUser table. Returns { user, admin } or null.
+ * Inspect the current Supabase Auth user and matching AdminUser record.
+ * Returns { user, admin } where either may be null.
  */
-export async function getAuthenticatedAdmin() {
+export async function getAdminAuthStatus() {
   if (!isSupabaseConfigured() || !isDatabaseConfigured()) {
-    return null;
+    return { user: null, admin: null };
   }
 
   try {
@@ -19,7 +19,7 @@ export async function getAuthenticatedAdmin() {
     } = await supabase.auth.getUser();
 
     if (error || !user?.email) {
-      return null;
+      return { user: null, admin: null };
     }
 
     const admin = await prisma.adminUser.findUnique({
@@ -27,13 +27,21 @@ export async function getAuthenticatedAdmin() {
       select: { id: true, email: true, name: true, role: true },
     });
 
-    if (!admin) {
-      return null;
-    }
-
-    return { user, admin };
+    return { user, admin: admin || null };
   } catch (error) {
     console.error("Admin auth check failed:", error.message);
+    return { user: null, admin: null };
+  }
+}
+
+/**
+ * Verify the currently authenticated Supabase user and ensure they exist
+ * in the AdminUser table. Returns { user, admin } or null.
+ */
+export async function getAuthenticatedAdmin() {
+  const { user, admin } = await getAdminAuthStatus();
+  if (!user || !admin) {
     return null;
   }
+  return { user, admin };
 }

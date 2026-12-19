@@ -95,22 +95,32 @@ export async function POST(request) {
 
     const parsed = clubSubmissionSchema.safeParse(body);
     if (!parsed.success) {
+      const fieldErrors = {};
+      for (const issue of parsed.error.issues) {
+        const pathKey = issue.path.join(".");
+        if (pathKey && !fieldErrors[pathKey]) {
+          fieldErrors[pathKey] = [issue.message];
+        }
+      }
       return apiError({
         code: "VALIDATION_ERROR",
         message: "Please review the highlighted fields and try again.",
         status: 400,
-        fieldErrors: parsed.error.flatten().fieldErrors,
+        fieldErrors,
       });
     }
 
-    // Ensure submitted image URLs come from this project's Supabase Storage bucket when configured.
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    if (
-      parsed.data.images?.length > 0 &&
-      supabaseUrl &&
-      !supabaseUrl.includes("YOUR_PROJECT_REF")
-    ) {
-      const expectedPrefix = `${supabaseUrl}/storage/v1/object/public/${SITE_CONFIG.storageBucket}/`;
+    // Ensure submitted image URLs come from this project's Supabase Storage submissions folder.
+    if (parsed.data.images?.length > 0) {
+      const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+      if (!supabaseUrl || supabaseUrl.includes("YOUR_PROJECT_REF")) {
+        return apiError({
+          code: "STORAGE_NOT_CONFIGURED",
+          message: "Image storage is not configured yet.",
+          status: 503,
+        });
+      }
+      const expectedPrefix = `${supabaseUrl}/storage/v1/object/public/${SITE_CONFIG.storageBucket}/submissions/`;
       const hasExternalImage = parsed.data.images.some(
         (img) => !img.url.startsWith(expectedPrefix)
       );

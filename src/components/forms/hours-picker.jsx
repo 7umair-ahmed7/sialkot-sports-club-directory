@@ -70,19 +70,33 @@ export function HoursPicker({ value = {}, onChange }) {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        {DAYS_OF_WEEK.map((day) => (
-          <div key={day} className="flex items-center gap-3">
-            <span className="w-24 shrink-0 text-sm font-medium text-secondary">
-              {day}
-            </span>
-            <Input
-              value={value[day] || ""}
-              onChange={(e) => handleDayChange(day, e.target.value)}
-              placeholder="e.g. 06:00 AM - 10:00 PM"
-              maxLength={60}
-            />
-          </div>
-        ))}
+        {DAYS_OF_WEEK.map((day) => {
+          const isClosed = (value[day] || "").trim().toLowerCase() === "closed";
+          return (
+            <div key={day} className="flex items-center gap-2.5">
+              <span className="w-24 shrink-0 text-sm font-medium text-secondary">
+                {day}
+              </span>
+              <Input
+                value={value[day] || ""}
+                onChange={(e) => handleDayChange(day, e.target.value)}
+                placeholder="e.g. 06:00 AM - 10:00 PM"
+                maxLength={60}
+              />
+              <button
+                type="button"
+                onClick={() => handleDayChange(day, isClosed ? "" : "Closed")}
+                className={`shrink-0 rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors ${
+                  isClosed
+                    ? "border-rose-200 bg-rose-50 text-rose-700"
+                    : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-secondary"
+                }`}
+              >
+                Closed
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
