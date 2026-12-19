@@ -63,6 +63,7 @@ export async function getApprovedClubs({
   sport = "",
   location = "",
   facility = "",
+  featuredOnly = false,
   sort = "featured",
   page = 1,
   limit = SITE_CONFIG.defaultPageSize,
@@ -75,6 +76,10 @@ export async function getApprovedClubs({
   }
 
   const where = { status: "APPROVED" };
+
+  if (featuredOnly) {
+    where.isFeatured = true;
+  }
 
   if (q) {
     where.OR = [
@@ -158,6 +163,41 @@ export async function getApprovedClubBySlug(slug) {
   } catch (error) {
     console.error("Failed to fetch club by slug:", error.message);
     return null;
+  }
+}
+
+/**
+ * Fetch related APPROVED clubs matching any of the same sports or same Sialkot area.
+ */
+export async function getRelatedClubs({ clubId, locationId, sportIds = [], limit = 3 }) {
+  if (!isDatabaseConfigured() || !clubId) return [];
+
+  const orConditions = [];
+  if (sportIds.length > 0) {
+    orConditions.push({
+      sports: { some: { sportCategoryId: { in: sportIds } } },
+    });
+  }
+  if (locationId) {
+    orConditions.push({ locationId });
+  }
+
+  try {
+    const clubs = await prisma.club.findMany({
+      where: {
+        status: "APPROVED",
+        id: { not: clubId },
+        ...(orConditions.length > 0 ? { OR: orConditions } : {}),
+      },
+      include: PUBLIC_CLUB_INCLUDE,
+      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      take: limit,
+    });
+
+    return clubs.map(formatPublicClub);
+  } catch (error) {
+    console.error("Failed to fetch related clubs:", error.message);
+    return [];
   }
 }
 

@@ -38,6 +38,43 @@ export async function getSportsCategories() {
 }
 
 /**
+ * Fetch a single active sports category by its URL slug.
+ */
+export async function getSportCategoryBySlug(slug) {
+  if (!isDatabaseConfigured() || !slug) return null;
+
+  try {
+    const cat = await prisma.sportCategory.findFirst({
+      where: { slug, isActive: true },
+      include: {
+        _count: {
+          select: {
+            clubs: {
+              where: { club: { status: "APPROVED" } },
+            },
+          },
+        },
+      },
+    });
+
+    if (!cat) return null;
+
+    return {
+      id: cat.id,
+      name: cat.name,
+      slug: cat.slug,
+      description: cat.description,
+      icon: cat.icon,
+      imageUrl: cat.imageUrl,
+      clubCount: cat._count.clubs,
+    };
+  } catch (error) {
+    console.error("Failed to fetch sport category by slug:", error.message);
+    return null;
+  }
+}
+
+/**
  * Fetch curated Sialkot locations with approved club counts.
  */
 export async function getLocations() {

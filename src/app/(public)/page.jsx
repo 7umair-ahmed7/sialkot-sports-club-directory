@@ -1,32 +1,42 @@
 import Link from "next/link";
-import { Search, ShieldCheck, MapPin, ArrowRight, Database } from "lucide-react";
+import { ShieldCheck, MapPin, ArrowRight, Database, Compass } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/common/section-header";
-import { getDirectoryStats } from "@/lib/queries/clubs";
-import { getSportsCategories } from "@/lib/queries/reference";
+import { HeroSearch } from "@/components/home/hero-search";
+import { CategoryGrid } from "@/components/categories/category-grid";
+import { ClubGrid } from "@/components/clubs/club-grid";
+import { getApprovedClubs, getDirectoryStats } from "@/lib/queries/clubs";
+import { getLocations, getSportsCategories } from "@/lib/queries/reference";
 import { cn, isDatabaseConfigured } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const dbReady = isDatabaseConfigured();
-  const [stats, categories] = await Promise.all([
+  const [stats, categories, locations, featuredResult] = await Promise.all([
     getDirectoryStats(),
     getSportsCategories(),
+    getLocations(),
+    getApprovedClubs({ featuredOnly: true, limit: 6 }),
   ]);
+
+  let spotlightClubs = featuredResult.clubs;
+  if (spotlightClubs.length === 0 && dbReady) {
+    const latestResult = await getApprovedClubs({ sort: "newest", limit: 6 });
+    spotlightClubs = latestResult.clubs;
+  }
 
   const previewCategories =
     categories.length > 0
       ? categories.slice(0, 6)
       : [
-          { slug: "cricket", name: "Cricket", description: "Nets, grounds & coaching academies", clubCount: 0 },
-          { slug: "football", name: "Football", description: "Grass pitches & floodlit futsal", clubCount: 0 },
-          { slug: "badminton", name: "Badminton", description: "Indoor wooden & synthetic courts", clubCount: 0 },
-          { slug: "tennis", name: "Tennis", description: "Clay & hard courts across Sialkot", clubCount: 0 },
-          { slug: "hockey", name: "Hockey", description: "Community grounds & youth clubs", clubCount: 0 },
-          { slug: "swimming", name: "Swimming", description: "Pools & lap training facilities", clubCount: 0 },
+          { slug: "cricket", name: "Cricket", icon: "Target", description: "Nets, grounds & coaching academies", clubCount: 0 },
+          { slug: "football", name: "Football", icon: "CircleDot", description: "Grass pitches & floodlit futsal", clubCount: 0 },
+          { slug: "badminton", name: "Badminton", icon: "Wind", description: "Indoor wooden & synthetic courts", clubCount: 0 },
+          { slug: "tennis", name: "Tennis", icon: "Disc", description: "Clay & hard courts across Sialkot", clubCount: 0 },
+          { slug: "hockey", name: "Hockey", icon: "Flag", description: "Community grounds & youth clubs", clubCount: 0 },
+          { slug: "swimming", name: "Swimming", icon: "Waves", description: "Pools & lap training facilities", clubCount: 0 },
         ];
 
   return (
@@ -34,11 +44,11 @@ export default async function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-secondary text-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.22),transparent_48%)]" />
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-          <div className="max-w-3xl space-y-6">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="max-w-4xl space-y-6">
             <Badge className="border-emerald-500/30 bg-emerald-500/15 text-emerald-300">
               <MapPin className="h-3.5 w-3.5" />
-              Sialkot, Punjab — Official Community Directory
+              Sialkot, Punjab — Community Sports Directory
             </Badge>
 
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
@@ -49,38 +59,15 @@ export default async function HomePage() {
             <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Find cricket academies, futsal arenas, indoor badminton courts,
               tennis clubs, and training facilities near your neighborhood—all in
-              one trusted, moderated directory.
+              one trusted, admin-reviewed directory.
             </p>
 
-            <form
-              action="/clubs"
-              method="GET"
-              className="flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl sm:flex-row sm:items-center"
-            >
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  name="q"
-                  placeholder="Search club name, sport, or area (e.g. Cantt, Cricket)..."
-                  className="h-11 w-full rounded-xl border-0 bg-transparent pl-10 pr-3 text-sm text-foreground placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30"
-                />
-              </div>
-              <button
-                type="submit"
-                className={cn(
-                  buttonVariants({ variant: "default", size: "lg" }),
-                  "h-11 rounded-xl px-6 text-sm"
-                )}
-              >
-                Search Clubs
-              </button>
-            </form>
+            <HeroSearch categories={categories} locations={locations} />
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-slate-300 sm:text-sm">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-slate-300 sm:text-sm">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                Admin-verified listings
+                Every listing reviewed by admin before publishing
               </span>
               {dbReady && stats.clubCount > 0 && (
                 <span>
@@ -100,11 +87,10 @@ export default async function HomePage() {
             <div className="flex items-start gap-3">
               <Database className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
               <div>
-                <p className="font-semibold">Phase 1 Foundation Ready — Connect Supabase to Go Live</p>
+                <p className="font-semibold">Connect Supabase to Display Seeded Listings</p>
                 <p className="mt-0.5 text-amber-800">
-                  Copy <code className="rounded bg-amber-100 px-1 py-0.5 text-xs">.env.example</code> to{" "}
-                  <code className="rounded bg-amber-100 px-1 py-0.5 text-xs">.env</code>, add your Supabase
-                  keys, then run <code className="rounded bg-amber-100 px-1 py-0.5 text-xs">npm run db:push</code> and{" "}
+                  Add your Supabase credentials in <code className="rounded bg-amber-100 px-1 py-0.5 text-xs">.env</code>,
+                  then run <code className="rounded bg-amber-100 px-1 py-0.5 text-xs">npm run db:push</code> and{" "}
                   <code className="rounded bg-amber-100 px-1 py-0.5 text-xs">npm run db:seed</code>.
                 </p>
               </div>
@@ -113,7 +99,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Sports Categories Preview */}
+      {/* Sports Categories */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeader
           title="Browse by Sport"
@@ -129,31 +115,77 @@ export default async function HomePage() {
           }
         />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {previewCategories.map((cat) => (
-            <Link key={cat.slug} href={`/sports/${cat.slug}`} className="group">
-              <Card className="h-full transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
-                <CardContent className="p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-bold text-secondary group-hover:text-primary">
-                      {cat.name}
-                    </h3>
-                    <Badge variant="secondary">
-                      {cat.clubCount} {cat.clubCount === 1 ? "club" : "clubs"}
-                    </Badge>
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {cat.description}
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
+        <div className="mt-8">
+          <CategoryGrid categories={previewCategories} />
         </div>
       </section>
 
+      {/* Featured Clubs */}
+      <section className="border-y border-border bg-white/70 py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            title="Featured Sports Clubs"
+            subtitle="Explore popular clubs and training centers around Sialkot."
+            action={
+              <Link
+                href="/clubs"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover"
+              >
+                Explore full directory
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            }
+          />
+
+          <div className="mt-8">
+            <ClubGrid
+              clubs={spotlightClubs}
+              emptyTitle="No approved clubs published yet"
+              emptyDescription="Seed demo data or approve your first club submission to see clubs featured here."
+              resetHref="/submit"
+              resetLabel="Register a Club"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Explore by Sialkot Area */}
+      {locations.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <SectionHeader
+            title="Explore by Sialkot Area"
+            subtitle="Jump straight to clubs and academies near your neighborhood."
+            action={
+              <Link
+                href="/clubs"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover"
+              >
+                <Compass className="h-4 w-4" />
+                Filter all locations
+              </Link>
+            }
+          />
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {locations.map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/clubs?location=${loc.slug}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary shadow-sm transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+              >
+                <MapPin className="h-4 w-4 text-primary" />
+                <span>{loc.name}</span>
+                <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                  {loc.clubCount}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Register Club CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-12 pb-20 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-emerald-200 bg-accent px-6 py-10 sm:px-10 sm:py-12">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl space-y-2">
