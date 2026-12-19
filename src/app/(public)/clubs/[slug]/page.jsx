@@ -62,7 +62,7 @@ export default async function ClubProfilePage({ params }) {
     "@type": "SportsActivityLocation",
     name: club.name,
     description: club.shortDescription,
-    telephone: club.phone,
+    telephone: club.phone && /\d{7}/.test(club.phone) ? club.phone : undefined,
     email: club.email || undefined,
     url: club.website || undefined,
     image: club.coverImage?.url || undefined,

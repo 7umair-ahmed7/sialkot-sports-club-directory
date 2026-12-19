@@ -33,6 +33,7 @@ export function slugify(value) {
 export function getWhatsAppUrl(phone, clubName) {
   if (!phone) return null;
   let digits = String(phone).replace(/\D/g, "");
+  if (digits.length < 7) return null;
   if (digits.startsWith("0")) {
     digits = `92${digits.slice(1)}`;
   } else if (!digits.startsWith("92") && digits.length === 10) {
@@ -47,10 +48,11 @@ export function getWhatsAppUrl(phone, clubName) {
 /**
  * Format a phone string for tel: links.
  * @param {string} phone
- * @returns {string}
+ * @returns {string|null}
  */
 export function getTelUrl(phone) {
   const cleaned = String(phone || "").replace(/[^\d+]/g, "");
+  if (cleaned.replace(/\D/g, "").length < 7) return null;
   return `tel:${cleaned}`;
 }
 

@@ -12,7 +12,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn, getTelUrl, getWhatsAppUrl } from "@/lib/utils";
 
 export function ContactPanel({ club }) {
-  const whatsappUrl = getWhatsAppUrl(club.whatsapp || club.phone, club.name);
+  const phoneDigits = String(club.phone || "").replace(/\D/g, "");
+  const isMobilePhone =
+    /^03\d{9}$/.test(phoneDigits) || /^923\d{9}$/.test(phoneDigits);
+  const whatsappUrl = getWhatsAppUrl(
+    club.whatsapp || (isMobilePhone ? club.phone : null),
+    club.name
+  );
   const telUrl = getTelUrl(club.phone);
   const directionsUrl =
     club.mapUrl ||
@@ -32,7 +38,7 @@ export function ContactPanel({ club }) {
 
       <CardContent className="space-y-4">
         <div className="space-y-2.5">
-          {club.phone && (
+          {telUrl ? (
             <a
               href={telUrl}
               className={cn(
@@ -43,6 +49,11 @@ export function ContactPanel({ club }) {
               <Phone className="h-4 w-4" />
               Call {club.phone}
             </a>
+          ) : (
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/50 px-3.5 py-2.5 text-xs text-muted-foreground">
+              <Phone className="h-4 w-4 shrink-0" />
+              <span>Direct public phone number not verified</span>
+            </div>
           )}
 
           {whatsappUrl && (

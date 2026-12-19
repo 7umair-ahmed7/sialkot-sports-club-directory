@@ -73,6 +73,27 @@ const SPORT_CATEGORIES = [
     icon: "Zap",
     displayOrder: 10,
   },
+  {
+    name: "Padel",
+    slug: "padel",
+    description: "Glass-walled outdoor and indoor padel tennis courts across Sialkot.",
+    icon: "Disc",
+    displayOrder: 11,
+  },
+  {
+    name: "Squash",
+    slug: "squash",
+    description: "Enclosed indoor squash courts for fitness, coaching, and club play.",
+    icon: "Square",
+    displayOrder: 12,
+  },
+  {
+    name: "Snooker",
+    slug: "snooker",
+    description: "Snooker, pool, and cue sports lounges with full-size tables.",
+    icon: "CircleDot",
+    displayOrder: 13,
+  },
 ];
 
 const LOCATIONS = [
@@ -88,6 +109,12 @@ const LOCATIONS = [
   { name: "Pasrur Road", slug: "pasrur-road" },
   { name: "Airport Road", slug: "airport-road" },
   { name: "Hajipura", slug: "hajipura" },
+  { name: "Muradpur", slug: "muradpur" },
+  { name: "Wazirabad Road", slug: "wazirabad-road" },
+  { name: "Pakka Garha", slug: "pakka-garha" },
+  { name: "Jammu Road", slug: "jammu-road" },
+  { name: "Pakki Kotli", slug: "pakki-kotli" },
+  { name: "Sialkot City", slug: "sialkot-city" },
 ];
 
 const FACILITIES = [
