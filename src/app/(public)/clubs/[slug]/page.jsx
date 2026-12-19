@@ -23,10 +23,21 @@ export async function generateMetadata({ params }) {
   return {
     title: `${club.name} — ${club.location?.name || "Sialkot"}`,
     description: club.shortDescription,
+    alternates: {
+      canonical: `/clubs/${club.slug}`,
+    },
     openGraph: {
+      type: "website",
       title: club.name,
       description: club.shortDescription,
+      url: `/clubs/${club.slug}`,
       images: club.coverImage?.url ? [{ url: club.coverImage.url }] : undefined,
+    },
+    twitter: {
+      card: club.coverImage?.url ? "summary_large_image" : "summary",
+      title: club.name,
+      description: club.shortDescription,
+      images: club.coverImage?.url ? [club.coverImage.url] : undefined,
     },
   };
 }
@@ -46,8 +57,30 @@ export default async function ClubProfilePage({ params }) {
     limit: 3,
   });
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation",
+    name: club.name,
+    description: club.shortDescription,
+    telephone: club.phone,
+    email: club.email || undefined,
+    url: club.website || undefined,
+    image: club.coverImage?.url || undefined,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: club.address,
+      addressLocality: club.location?.name || "Sialkot",
+      addressRegion: "Punjab",
+      addressCountry: "PK",
+    },
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: "Clubs", href: "/clubs" },

@@ -46,6 +46,7 @@ export function ClubGallery({ images = [], clubName }) {
           alt={activeImage.altText || `${clubName} photo ${selectedIndex + 1}`}
           fill
           priority
+          referrerPolicy="no-referrer"
           sizes="(max-width: 1024px) 100vw, 66vw"
           className="object-cover"
         />
@@ -103,6 +104,7 @@ export function ClubGallery({ images = [], clubName }) {
                 src={img.url}
                 alt={img.altText || `${clubName} thumbnail ${idx + 1}`}
                 fill
+                referrerPolicy="no-referrer"
                 sizes="96px"
                 className="object-cover"
               />
@@ -136,6 +138,7 @@ export function ClubGallery({ images = [], clubName }) {
               src={activeImage.url}
               alt={activeImage.altText || clubName}
               fill
+              referrerPolicy="no-referrer"
               sizes="100vw"
               className="object-contain"
             />

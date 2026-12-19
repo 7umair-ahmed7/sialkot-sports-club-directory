@@ -9,12 +9,42 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+function getMetadataBase() {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000");
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export const metadata = {
+  metadataBase: getMetadataBase(),
   title: {
     default: `${SITE_CONFIG.fullTitle} — Discover Clubs & Academies`,
     template: `%s | ${SITE_CONFIG.fullTitle}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [
+    "Sialkot sports clubs",
+    "cricket academy Sialkot",
+    "futsal Sialkot",
+    "badminton court Sialkot",
+    "tennis club Sialkot",
+    "gym Sialkot",
+    "sports directory Pakistan",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_PK",
+    siteName: SITE_CONFIG.fullTitle,
+    title: `${SITE_CONFIG.fullTitle} — Discover Clubs & Academies`,
+    description: SITE_CONFIG.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.fullTitle} — Discover Clubs & Academies`,
+    description: SITE_CONFIG.description,
+  },
 };
 
 export default function RootLayout({ children }) {

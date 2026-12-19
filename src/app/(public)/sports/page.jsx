@@ -13,6 +13,13 @@ export const metadata = {
   title: "Browse Sports Categories",
   description:
     "Explore sports categories available across Sialkot, including Cricket, Football, Badminton, Tennis, Hockey, Swimming, and Fitness.",
+  alternates: { canonical: "/sports" },
+  openGraph: {
+    title: "Browse Sports Categories in Sialkot",
+    description:
+      "Explore sports categories available across Sialkot, including Cricket, Football, Badminton, Tennis, Hockey, Swimming, and Fitness.",
+    url: "/sports",
+  },
 };
 
 export default async function SportsPage() {

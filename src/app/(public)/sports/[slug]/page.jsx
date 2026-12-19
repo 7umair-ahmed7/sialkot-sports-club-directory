@@ -25,11 +25,26 @@ export async function generateMetadata({ params }) {
     return { title: "Sport Not Found" };
   }
 
+  const description =
+    category.description ||
+    `Discover approved ${category.name} clubs, courts, and training academies in Sialkot, Pakistan.`;
+
   return {
     title: `${category.name} Clubs & Academies in Sialkot`,
-    description:
-      category.description ||
-      `Discover approved ${category.name} clubs, courts, and training academies in Sialkot, Pakistan.`,
+    description,
+    alternates: {
+      canonical: `/sports/${category.slug}`,
+    },
+    openGraph: {
+      title: `${category.name} Clubs & Academies in Sialkot`,
+      description,
+      url: `/sports/${category.slug}`,
+    },
+    twitter: {
+      card: "summary",
+      title: `${category.name} Clubs & Academies in Sialkot`,
+      description,
+    },
   };
 }
 

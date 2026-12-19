@@ -22,7 +22,10 @@ export function Breadcrumbs({ items = [] }) {
           <span key={item.label} className="inline-flex items-center gap-1.5">
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
             {isLast || !item.href ? (
-              <span className="font-medium text-secondary line-clamp-1">
+              <span
+                aria-current={isLast ? "page" : undefined}
+                className="font-medium text-secondary line-clamp-1"
+              >
                 {item.label}
               </span>
             ) : (

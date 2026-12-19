@@ -17,6 +17,13 @@ export const metadata = {
   title: "Register a Sports Club",
   description:
     "Submit your sports club, ground, court, or coaching academy in Sialkot for admin review and inclusion in the public directory.",
+  alternates: { canonical: "/submit" },
+  openGraph: {
+    title: "Register a Sports Club in Sialkot",
+    description:
+      "Submit your sports club, ground, court, or coaching academy in Sialkot for admin review and inclusion in the public directory.",
+    url: "/submit",
+  },
 };
 
 export default async function SubmitClubPage() {

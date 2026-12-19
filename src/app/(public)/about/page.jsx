@@ -9,6 +9,13 @@ export const metadata = {
   title: "About Sialkot Sports Club Directory",
   description:
     "Learn how Sialkot Sports Hub connects local players and families with verified sports clubs and academies.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Sialkot Sports Club Directory",
+    description:
+      "Learn how Sialkot Sports Hub connects local players and families with verified sports clubs and academies.",
+    url: "/about",
+  },
 };
 
 const HIGHLIGHTS = [

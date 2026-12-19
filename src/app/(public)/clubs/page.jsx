@@ -20,6 +20,13 @@ export const metadata = {
   title: "Explore Sports Clubs in Sialkot",
   description:
     "Search and filter verified sports clubs, gyms, courts, and coaching academies across Sialkot by sport, area, and facilities.",
+  alternates: { canonical: "/clubs" },
+  openGraph: {
+    title: "Explore Sports Clubs in Sialkot",
+    description:
+      "Search and filter verified sports clubs, gyms, courts, and coaching academies across Sialkot by sport, area, and facilities.",
+    url: "/clubs",
+  },
 };
 
 export default async function ClubsDirectoryPage({ searchParams }) {
