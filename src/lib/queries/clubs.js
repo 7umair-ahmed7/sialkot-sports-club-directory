@@ -1,6 +1,6 @@
 import prisma from "@/lib/db";
-import { SITE_CONFIG } from "@/lib/constants";
-import { isDatabaseConfigured } from "@/lib/utils";
+import { DAYS_OF_WEEK, SITE_CONFIG } from "@/lib/constants";
+import { isDatabaseConfigured, slugify } from "@/lib/utils";
 
 const PUBLIC_CLUB_INCLUDE = {
   location: {
@@ -220,4 +220,143 @@ export async function getDirectoryStats() {
     console.error("Failed to fetch directory stats:", error.message);
     return { clubCount: 0, sportCount: 0, locationCount: 0 };
   }
+}
+
+async function generateUniqueClubSlug(name) {
+  const baseSlug = slugify(name) || "sialkot-sports-club";
+  const existing = await prisma.club.findUnique({
+    where: { slug: baseSlug },
+    select: { id: true },
+  });
+
+  if (!existing) return baseSlug;
+
+  const suffix = Math.random().toString(36).slice(2, 6);
+  const candidate = `${baseSlug}-${suffix}`;
+  const collision = await prisma.club.findUnique({
+    where: { slug: candidate },
+    select: { id: true },
+  });
+
+  return collision ? `${baseSlug}-${Date.now().toString(36)}` : candidate;
+}
+
+/**
+ * Persist a new public club registration as PENDING for mandatory admin approval.
+ */
+export async function createPendingClubSubmission(data) {
+  const uniqueSportIds = [...new Set(data.sportCategoryIds || [])];
+  const uniqueFacilityIds = [...new Set(data.facilityIds || [])];
+
+  const [location, validSports, validFacilities] = await Promise.all([
+    prisma.location.findUnique({
+      where: { id: data.locationId },
+      select: { id: true },
+    }),
+    prisma.sportCategory.findMany({
+      where: { id: { in: uniqueSportIds }, isActive: true },
+      select: { id: true },
+    }),
+    uniqueFacilityIds.length > 0
+      ? prisma.facility.findMany({
+          where: { id: { in: uniqueFacilityIds } },
+          select: { id: true },
+        })
+      : Promise.resolve([]),
+  ]);
+
+  if (!location) {
+    const err = new Error("Selected Sialkot area does not exist.");
+    err.code = "INVALID_LOCATION";
+    throw err;
+  }
+
+  if (validSports.length !== uniqueSportIds.length) {
+    const err = new Error("One or more selected sports are invalid.");
+    err.code = "INVALID_SPORTS";
+    throw err;
+  }
+
+  if (validFacilities.length !== uniqueFacilityIds.length) {
+    const err = new Error("One or more selected facilities are invalid.");
+    err.code = "INVALID_FACILITIES";
+    throw err;
+  }
+
+  const slug = await generateUniqueClubSlug(data.name);
+
+  const normalizedHours = {};
+  if (data.openingHours) {
+    for (const day of DAYS_OF_WEEK) {
+      const value = data.openingHours[day]?.trim();
+      if (value) normalizedHours[day] = value;
+    }
+  }
+
+  const socialLinks = {};
+  if (data.socialLinks?.facebook?.trim()) {
+    socialLinks.facebook = data.socialLinks.facebook.trim();
+  }
+  if (data.socialLinks?.instagram?.trim()) {
+    socialLinks.instagram = data.socialLinks.instagram.trim();
+  }
+
+  const rawImages = data.images || [];
+  const firstCoverIdx = rawImages.findIndex((img) => img.isCover);
+  const resolvedCoverIdx = firstCoverIdx >= 0 ? firstCoverIdx : 0;
+
+  const created = await prisma.club.create({
+    data: {
+      name: data.name,
+      slug,
+      shortDescription: data.shortDescription,
+      description: data.description,
+      address: data.address,
+      locationId: data.locationId,
+      mapUrl: data.mapUrl || null,
+      phone: data.phone,
+      whatsapp: data.whatsapp || null,
+      email: data.email || null,
+      website: data.website || null,
+      socialLinks: Object.keys(socialLinks).length > 0 ? socialLinks : undefined,
+      openingHours:
+        Object.keys(normalizedHours).length > 0 ? normalizedHours : undefined,
+      submittedByName: data.submittedByName,
+      submittedByEmail: data.submittedByEmail,
+      submittedByPhone: data.submittedByPhone,
+      // Always enforce moderation workflow on public submissions
+      status: "PENDING",
+      isFeatured: false,
+      isDemo: false,
+      sports: {
+        create: uniqueSportIds.map((sportCategoryId) => ({ sportCategoryId })),
+      },
+      facilities:
+        uniqueFacilityIds.length > 0
+          ? {
+              create: uniqueFacilityIds.map((facilityId) => ({ facilityId })),
+            }
+          : undefined,
+      images:
+        rawImages.length > 0
+          ? {
+              create: rawImages.map((img, index) => ({
+                url: img.url,
+                altText: img.altText?.trim() || `${data.name} photo ${index + 1}`,
+                isCover: index === resolvedCoverIdx,
+                sortOrder: index,
+              })),
+            }
+          : undefined,
+    },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      status: true,
+      createdAt: true,
+    },
+  });
+
+  return created;
 }

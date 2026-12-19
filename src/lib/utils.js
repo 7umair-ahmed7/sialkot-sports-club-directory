@@ -78,3 +78,18 @@ export function isSupabaseConfigured() {
       !key.includes("YOUR_SUPABASE_ANON_KEY")
   );
 }
+
+/**
+ * Check whether Supabase Storage server credentials appear configured.
+ * @returns {boolean}
+ */
+export function isSupabaseStorageConfigured() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return Boolean(
+    url &&
+      serviceKey &&
+      !url.includes("YOUR_PROJECT_REF") &&
+      !serviceKey.includes("YOUR_SUPABASE_SERVICE_ROLE_KEY")
+  );
+}
