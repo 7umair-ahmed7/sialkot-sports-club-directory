@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   name: "Sialkot Sports Hub",
   fullTitle: "Sialkot Sports Club Directory",
+  logoPath: "/assets/aistudio/logo1_4d48948f.png",
   description:
     "Discover and explore verified sports clubs, courts, grounds, and coaching academies across Sialkot, Pakistan.",
   city: "Sialkot",

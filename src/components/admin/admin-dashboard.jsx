@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Trophy,
   LogOut,
   Search,
   RefreshCw,
@@ -17,6 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/common/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SubmissionsTable } from "@/components/admin/submissions-table";
@@ -228,9 +228,7 @@ export function AdminDashboard({
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
-                <Trophy className="h-5 w-5" />
-              </span>
+              <BrandLogo size="sm" className="ring-white/20" />
               <span className="font-extrabold tracking-tight">
                 {SITE_CONFIG.name}
               </span>

@@ -19,6 +19,10 @@ function getMetadataBase() {
 
 export const metadata = {
   metadataBase: getMetadataBase(),
+  icons: {
+    icon: SITE_CONFIG.logoPath,
+    apple: SITE_CONFIG.logoPath,
+  },
   title: {
     default: `${SITE_CONFIG.fullTitle} — Discover Clubs & Academies`,
     template: `%s | ${SITE_CONFIG.fullTitle}`,

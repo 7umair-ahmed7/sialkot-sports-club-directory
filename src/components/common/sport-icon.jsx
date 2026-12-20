@@ -4,11 +4,17 @@ import {
   CircleDot,
   Wind,
   Disc,
+  Disc2,
+  Dribbble,
+  Feather,
   Flag,
   Waves,
+  WavesLadder,
   Dumbbell,
   Shield,
+  Swords,
   Square,
+  Volleyball,
   Zap,
   Sun,
   Car,
@@ -23,6 +29,8 @@ import {
   Lock,
   Users,
   CheckCircle2,
+  Medal,
+  Goal,
 } from "lucide-react";
 
 const ICON_MAP = {
@@ -31,11 +39,17 @@ const ICON_MAP = {
   CircleDot,
   Wind,
   Disc,
+  Disc2,
+  Dribbble,
+  Feather,
   Flag,
   Waves,
+  WavesLadder,
   Dumbbell,
   Shield,
+  Swords,
   Square,
+  Volleyball,
   Zap,
   Sun,
   Car,
@@ -50,6 +64,8 @@ const ICON_MAP = {
   Lock,
   Users,
   CheckCircle2,
+  Medal,
+  Goal,
 };
 
 /**

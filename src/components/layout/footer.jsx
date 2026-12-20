@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Trophy, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/common/brand-logo";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const QUICK_SPORTS = [
@@ -25,9 +26,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5 text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
-                <Trophy className="h-5 w-5" />
-              </span>
+              <BrandLogo size="md" className="ring-white/20" />
               <span className="text-base font-extrabold tracking-tight">
                 {SITE_CONFIG.name}
               </span>

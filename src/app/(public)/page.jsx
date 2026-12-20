@@ -42,11 +42,11 @@ export default async function HomePage() {
       ? categories.slice(0, 6)
       : [
           { slug: "cricket", name: "Cricket", icon: "Target", description: "Nets, grounds & coaching academies", clubCount: 0 },
-          { slug: "football", name: "Football", icon: "CircleDot", description: "Grass pitches & floodlit futsal", clubCount: 0 },
-          { slug: "badminton", name: "Badminton", icon: "Wind", description: "Indoor wooden & synthetic courts", clubCount: 0 },
+          { slug: "football", name: "Football", icon: "Dribbble", description: "Grass pitches & floodlit futsal", clubCount: 0 },
+          { slug: "badminton", name: "Badminton", icon: "Feather", description: "Indoor wooden & synthetic courts", clubCount: 0 },
           { slug: "tennis", name: "Tennis", icon: "Disc", description: "Clay & hard courts across Sialkot", clubCount: 0 },
           { slug: "hockey", name: "Hockey", icon: "Flag", description: "Community grounds & youth clubs", clubCount: 0 },
-          { slug: "swimming", name: "Swimming", icon: "Waves", description: "Pools & lap training facilities", clubCount: 0 },
+          { slug: "swimming", name: "Swimming", icon: "WavesLadder", description: "Pools & lap training facilities", clubCount: 0 },
         ];
 
   return (

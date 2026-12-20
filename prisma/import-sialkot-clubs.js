@@ -7,14 +7,14 @@ const NEW_CATEGORIES = [
     name: "Padel",
     slug: "padel",
     description: "Glass-walled outdoor and indoor padel tennis courts across Sialkot.",
-    icon: "Disc",
+    icon: "Disc2",
     displayOrder: 11,
   },
   {
     name: "Squash",
     slug: "squash",
     description: "Enclosed indoor squash courts for fitness, coaching, and club play.",
-    icon: "Square",
+    icon: "Zap",
     displayOrder: 12,
   },
   {
