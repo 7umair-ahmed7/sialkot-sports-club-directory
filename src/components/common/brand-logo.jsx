@@ -11,6 +11,7 @@ const SIZE_CLASSES = {
 export function BrandLogo({ size = "md", className, priority = false }) {
   return (
     <span
+      data-keep-light=""
       className={cn(
         "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-border/70",
         SIZE_CLASSES[size] || SIZE_CLASSES.md,

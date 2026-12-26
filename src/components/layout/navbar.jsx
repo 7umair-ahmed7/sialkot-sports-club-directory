@@ -4,6 +4,7 @@ import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { BrandLogo } from "@/components/common/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -38,23 +39,25 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Link
-            href="/admin"
-            className="rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-secondary"
-          >
-            Admin
-          </Link>
-          <Link
-            href="/submit"
-            className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-9 px-4 text-sm")}
-          >
-            <PlusCircle className="h-4 w-4" />
-            Submit Club
-          </Link>
+        <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 md:flex">
+            <Link
+              href="/admin"
+              className="rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-secondary"
+            >
+              Admin
+            </Link>
+            <Link
+              href="/submit"
+              className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-9 px-4 text-sm")}
+            >
+              <PlusCircle className="h-4 w-4" />
+              Submit Club
+            </Link>
+          </div>
+          <ThemeToggle />
+          <MobileMenu />
         </div>
-
-        <MobileMenu />
       </div>
     </header>
   );

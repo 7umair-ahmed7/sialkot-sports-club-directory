@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -40,6 +42,190 @@
   --ring: #059669;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  --card: #111827;
+  --card-foreground: #f1f5f9;
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-foreground: #ffffff;
+  --secondary: #0f172a;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #0f2a24;
+  --accent-foreground: #6ee7b7;
+  --border: #243044;
+  --ring: #10b981;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+}
+
+.dark select option {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+.dark .focus-visible\:ring-offset-2 {
+  --tw-ring-offset-color: var(--background);
+}
+
+.dark .placeholder\:text-slate-400::placeholder {
+  color: #64748b;
+}
+
+/* Dark-mode adaptations for hardcoded light utilities (Light Mode untouched) */
+.dark .text-secondary {
+  color: #f1f5f9;
+}
+.dark .text-slate-600,
+.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+.dark .text-primary {
+  color: #34d399;
+}
+.dark .text-destructive {
+  color: #f87171;
+}
+.dark .text-emerald-800 {
+  color: #6ee7b7;
+}
+.dark .text-amber-700 {
+  color: #fbbf24;
+}
+.dark .text-amber-800 {
+  color: #fcd34d;
+}
+.dark .text-amber-900 {
+  color: #fde68a;
+}
+.dark .text-amber-950 {
+  color: #fef3c7;
+}
+.dark .text-rose-700 {
+  color: #fda4af;
+}
+.dark .text-rose-800 {
+  color: #fecdd3;
+}
+.dark .text-rose-900 {
+  color: #ffe4e6;
+}
+
+.dark .bg-white:not([data-keep-light]) {
+  background-color: #111827;
+}
+.dark .bg-white\/70 {
+  background-color: rgba(17, 24, 39, 0.55);
+}
+.dark .bg-white\/90 {
+  background-color: rgba(15, 23, 42, 0.85);
+}
+.dark .bg-slate-100,
+.dark .bg-slate-200 {
+  background-color: #1e293b;
+}
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+.dark .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.12);
+}
+.dark .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+
+.dark .border-slate-100 {
+  border-color: #243044;
+}
+.dark .border-slate-200 {
+  border-color: #334155;
+}
+.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.dark :is(button, a).bg-secondary {
+  background-color: #1e293b;
+  box-shadow: inset 0 0 0 1px #334155, 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.dark :is(button, a).bg-secondary:hover {
+  background-color: #273549;
+}
+
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.dark .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+}
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.45), 0 4px 6px -4px rgba(0, 0, 0, 0.35);
+}
+.dark .shadow-xl {
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.45),
+    0 8px 10px -6px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(51, 65, 85, 0.7);
+}
+.dark .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+}
+
+.dark .hover\:text-secondary:hover {
+  color: #f1f5f9;
+}
+.dark .hover\:text-primary:hover,
+.dark .group:hover .group-hover\:text-primary {
+  color: #34d399;
+}
+.dark .hover\:text-primary-hover:hover {
+  color: #6ee7b7;
+}
+.dark .hover\:text-destructive:hover {
+  color: #f87171;
+}
+.dark .hover\:text-emerald-800:hover {
+  color: #6ee7b7;
+}
+.dark .hover\:bg-white:hover {
+  background-color: #0f172a;
+}
+.dark .hover\:bg-emerald-50:hover {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.26);
+}
+.dark .hover\:bg-rose-50:hover {
+  background-color: rgba(244, 63, 94, 0.18);
+}
+.dark .hover\:bg-rose-100:hover {
+  background-color: rgba(244, 63, 94, 0.28);
 }
 
 html {
