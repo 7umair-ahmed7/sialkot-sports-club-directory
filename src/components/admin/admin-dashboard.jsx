@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/common/brand-logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SubmissionsTable } from "@/components/admin/submissions-table";
@@ -266,6 +267,8 @@ export function AdminDashboard({
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Sign Out</span>
             </Button>
+
+            <ThemeToggle className="border-slate-700 bg-transparent text-slate-200 hover:bg-slate-800 hover:text-white" />
           </div>
         </div>
       </header>
