@@ -13,6 +13,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "node prisma/seed.js",
     "db:seed:prod": "node prisma/seed.js --reference-only",
+    "db:import:clubs": "node prisma/import-sialkot-clubs.js",
     "db:studio": "prisma studio"
   },
   "prisma": {
